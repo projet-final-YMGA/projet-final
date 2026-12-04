@@ -1,4 +1,4 @@
-# projet-final
+# Projet final : déploiement avec Docker et scripts bash 
 ## Présentation
 
 Ce projet consiste à créer un site statique en HTML et CSS, à collaborer sur GitHub et à déployer le site sur Linux avec Docker.
