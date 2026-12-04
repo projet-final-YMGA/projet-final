@@ -14,3 +14,10 @@ Ce projet consiste à créer un site statique en HTML et CSS, à collaborer sur 
 
 Ouvrir `site/index.html` dans le navigateur pour afficher le site.
 
+## Commande deployer (bonus)
+
+```bash
+echo "alias deployer='~/serveur/projet-final/scripts/deploy.sh'" >> ~/.bashrc
+source ~/.bashrc
+deployer
+```
