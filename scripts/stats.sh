@@ -4,14 +4,22 @@
 # Définir le nom du conteneur : premier argument ou 'site' par défaut (bonus)
 CONTAINER="${1:-site}"
 
-# Vérifier si le conteneur existe et tourne, sinon afficher une erreur et quitter
+# Vérifier si le conteneur existe, sinon afficher une erreur et quitter
 if ! docker inspect "$CONTAINER" > /dev/null 2>&1; then
-        # Afficher un message d'erreur detaille precisant le nom du conteneur introuvable
-    echo "Erreur critique : le conteneur Docker '$CONTAINER' est introuvable ou n'est pas demarre."
+    # Afficher un message d'erreur precisant le nom du conteneur introuvable
+    echo "Erreur critique : le conteneur Docker '$CONTAINER' est introuvable."
     # Quitter avec le code retour 1 indiquant un echec d'execution
     exit 1
-
 fi
+
+# Vérifier que le conteneur est bien demarre
+if [ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER")" != "true" ]; then
+    # Afficher un message clair si le conteneur est arrete
+    echo "Erreur : le conteneur '$CONTAINER' existe mais n'est pas demarre."
+    # Quitter avec un code d'erreur
+    exit 1
+fi
+
 # Lire le journal du conteneur et garder uniquement les lignes de requetes HTTP
 LOGS=$(docker logs "$CONTAINER" 2>/dev/null | grep 'HTTP/')
 
