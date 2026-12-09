@@ -9,8 +9,11 @@ jobs:
 
   build:
       # Machine Linux fournie par GitHub
-      
+
     runs-on: ubuntu-latest
     steps:
+          # Récupérer le code du dépôt
       - uses: actions/checkout@v4
+
+      # Construire l'image Docker : échoue si le Dockerfile est cassé
       - run: docker build -t projet-final .
