@@ -43,7 +43,7 @@ TOP_IP=$(echo "$LOGS" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -n 1 | 
 TOP_PAGE=$(echo "$LOGS" | cut -d' ' -f7 | sort | uniq -c | sort -rn | head -n 1 | awk '{print $2}')
 
 # Afficher le nombre total de requetes
-echo "Requetes : $NB_REQUETES"
+echo "Requêtes : $NB_REQUETES"
 
 # Afficher le nombre d'erreurs 404
 echo "Erreurs 404 : $NB_404"
@@ -52,4 +52,4 @@ echo "Erreurs 404 : $NB_404"
 echo "IP la plus active : $TOP_IP"
 
 # Afficher la page la plus demandee
-echo "Page la plus demandee : $TOP_PAGE"
+echo "Page la plus demandée : $TOP_PAGE"
