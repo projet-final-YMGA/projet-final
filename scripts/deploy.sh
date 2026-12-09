@@ -18,13 +18,16 @@ docker rm -f site 2>/dev/null
 # Lancer le nouveau conteneur Docker
 docker run -d --name site -p 8081:80 projet-final || { echo "Échec du lancement du conteneur Docker"; exit 1; }
 
-# Vérifier que le site répond
-if curl -fsS --retry 5 --retry-connrefused http://localhost:8081 >/dev/null; then
+# Laisser à Apache le temps de démarrer dans le conteneur
+sleep 3
+
+# Vérifier que le site répond, en réessayant 5 fois en cas d'erreur
+if curl -fsS --retry 5 --retry-all-errors http://localhost:8081 >/dev/null; then
     # Afficher un message de réussite
     echo "Déploiement réussi"
 else
     # Afficher un message d'échec
-    echo "Échec du déploiement:le site ne répond pas sur le port 8081"
+    echo "Échec du déploiement : le site ne répond pas sur le port 8081"
     # Arrêter le script avec une erreur
     exit 1
 fi
