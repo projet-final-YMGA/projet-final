@@ -78,11 +78,13 @@ Page la plus demandée : /
 
 ## Répartition de l’équipe
 
-| Membre | PR rédigée | PR relue selon le plan d’équipe |
+| Membre | PR rédigées | Revues principales |
 |---|---|---|
-| A — `assyarabhi321` | Site et squelette du README, puis README complet | Statistiques et captures (D) |
-| B — `mathysmnl1` | Dockerfile et workflow GitHub Actions | Script de déploiement et commande `deployer` (C) |
-| C — `mayegrace45-pixel` | Script de déploiement et commande `deployer` | Workflow GitHub Actions (B) |
-| D — `itsszakariaa` | Script de statistiques et captures | README complet (A) |
+| A — `assyarabhi321` | #8 site et squelette du README, #17 README complet | #7 script de statistiques (modification demandée), #14 commande `deployer` |
+| B — `mathysmnl1` | #6 Dockerfile et `.dockerignore`, #12 workflow GitHub Actions, #15 commentaires du workflow | #16 message de déploiement, #21 statistiques et README (modification demandée) |
+| C — `mayegrace45-pixel` | #9 script de déploiement, #14 commande `deployer`, #16 message de déploiement | #12 et #15 workflow, #21 statistiques et README (modification demandée) |
+| D — `itsszakariaa` | #7 script de statistiques, #21 vérification du conteneur, README et résolution du conflit | #16 message de déploiement (modification demandée), #6, #8 et #9 |
+
+Le conflit a été résolu dans la PR #21 : les PR #16 et #21 modifiaient la même ligne de `scripts/deploy.sh`. Après la fusion de #16, `main` a été fusionnée dans la branche `feat/18-stats-captures`.
 
 ## Captures
