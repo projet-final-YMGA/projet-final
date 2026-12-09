@@ -24,7 +24,7 @@ if curl -fsS --retry 5 --retry-connrefused http://localhost:8081 >/dev/null; the
     echo "Déploiement réussi"
 else
     # Afficher un message d'échec
-    echo "Échec du déploiement"
+    echo "Échec du déploiement : le site ne répond pas"
     # Arrêter le script avec une erreur
     exit 1
 fi
