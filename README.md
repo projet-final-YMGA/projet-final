@@ -52,3 +52,35 @@ echo "alias deployer='~/serveur/projet-final/scripts/deploy.sh'" >> ~/.bashrc
 source ~/.bashrc
 deployer
 ```
+
+
+## Scripts
+
+- `deploy.sh` récupère les dernières modifications, reconstruit l’image Docker, remplace le conteneur `site` et vérifie que le site répond.
+- `stats.sh` lit les logs du conteneur et affiche le nombre de requêtes, le nombre d’erreurs 404, l’IP la plus active et la page la plus demandée.
+
+Pour afficher les statistiques depuis la racine du dépôt :
+
+```bash
+./scripts/stats.sh site
+```
+
+Exemple de sortie :
+
+```text
+Requêtes : 7
+Erreurs 404 : 2
+IP la plus active : 172.17.0.1
+Page la plus demandée : /
+```
+
+## Répartition de l’équipe
+
+| Membre | PR rédigée | PR relue selon le plan d’équipe |
+|---|---|---|
+| A — `assyarabhi321` | Site et squelette du README, puis README complet | Statistiques et captures (D) |
+| B — `mathysmnl1` | Dockerfile et workflow GitHub Actions | Script de déploiement et commande `deployer` (C) |
+| C — `mayegrace45-pixel` | Script de déploiement et commande `deployer` | Workflow GitHub Actions (B) |
+| D — `itsszakariaa` | Script de statistiques et captures | README complet (A) |
+
+## Captures
