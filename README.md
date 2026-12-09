@@ -16,11 +16,9 @@ Ce projet consiste à déployer un site statique en HTML et CSS sur un serveur L
   - `index.html` — page d’accueil
   - `style.css` — mise en forme
 
-  ## Aperçu en local
+## Aperçu en local
 
 Ouvrir `site/index.html` dans le navigateur pour afficher le site.
-
-## Commande deployer (bonus)
 
 ## Installation sur un serveur neuf
 
@@ -46,6 +44,10 @@ Lance le premier déploiement, puis vérifie que le site répond :
 ./scripts/deploy.sh
 curl -fsS http://porjet-final.test:8081
 ```
+
+## Commande `deployer` (bonus)
+
+Pour lancer le déploiement depuis n'importe quel dossier, ajoute un alias dans `~/.bashrc` :
 
 ```bash
 echo "alias deployer='~/serveur/projet-final/scripts/deploy.sh'" >> ~/.bashrc
