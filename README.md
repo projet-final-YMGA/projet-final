@@ -22,6 +22,31 @@ Ouvrir `site/index.html` dans le navigateur pour afficher le site.
 
 ## Commande deployer (bonus)
 
+## Installation sur un serveur neuf
+
+Sur Ubuntu (WSL ou Multipass), il faut avoir Git, Docker et `curl` installés. Docker doit être démarré et accessible depuis le terminal.
+
+```bash
+mkdir -p ~/serveur
+cd ~/serveur
+git clone https://github.com/projet-final-YMGA/projet-final.git
+cd projet-final
+ls -l scripts/
+```
+
+Les deux scripts doivent être exécutables (`-rwxr-xr-x`). Si l’entrée du domaine local manque dans `/etc/hosts`, ajoute-la une seule fois :
+
+```bash
+echo "127.0.0.1 porjet-final.test" | sudo tee -a /etc/hosts
+```
+
+Lance le premier déploiement, puis vérifie que le site répond :
+
+```bash
+./scripts/deploy.sh
+curl -fsS http://porjet-final.test:8081
+```
+
 ```bash
 echo "alias deployer='~/serveur/projet-final/scripts/deploy.sh'" >> ~/.bashrc
 source ~/.bashrc
