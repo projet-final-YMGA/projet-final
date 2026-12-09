@@ -21,7 +21,7 @@ docker run -d --name site -p 8081:80 projet-final || { echo "Échec du lancement
 # Vérifier que le site répond
 if curl -fsS --retry 5 --retry-connrefused http://localhost:8081 >/dev/null; then
     # Afficher un message de réussite
-    echo "Déploiement réussi"
+    echo "Déploiement du site réussi"
 else
     # Afficher un message d'échec
     echo "Échec du déploiement"
