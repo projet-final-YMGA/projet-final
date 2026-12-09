@@ -1,16 +1,22 @@
-# Projet final : déploiement avec Docker et scripts bash 
+# Projet final : déploiement avec Docker et scripts bash
 ## Présentation
 
-Ce projet consiste à créer un site statique en HTML et CSS, à collaborer sur GitHub et à déployer le site sur Linux avec Docker.
+Ce projet consiste à déployer un site statique en HTML et CSS sur un serveur Linux avec Docker. L’équipe collabore sur GitHub et utilise deux scripts Bash pour déployer le site et analyser les requêtes reçues.
 
 ## Arborescence
 
 - `README.md` — documentation du projet
-- `site/` — dossier du site
+- `Dockerfile` — instructions pour construire l’image Docker
+- `.dockerignore` — fichiers exclus du contexte de construction Docker
+- `.github/workflows/docker.yml` — vérification automatique de la construction de l’image
+- `scripts/` — scripts Bash du projet
+  - `deploy.sh` — déploiement du site
+  - `stats.sh` — analyse des requêtes reçues
+- `site/` — fichiers du site
   - `index.html` — page d’accueil
   - `style.css` — mise en forme
 
-## Aperçu en local
+  ## Aperçu en local
 
 Ouvrir `site/index.html` dans le navigateur pour afficher le site.
 
