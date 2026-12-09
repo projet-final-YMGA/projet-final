@@ -88,3 +88,15 @@ Page la plus demandée : /
 Le conflit a été résolu dans la PR #21 : les PR #16 et #21 modifiaient la même ligne de `scripts/deploy.sh`. Après la fusion de #16, `main` a été fusionnée dans la branche `feat/18-stats-captures`.
 
 ## Captures
+
+### Déploiement avec `./scripts/deploy.sh`
+
+![Déploiement réussi](docs/captures/deploy.png)
+
+### Statistiques avec `./scripts/stats.sh`
+
+![Statistiques du site](docs/captures/stats.png)
+
+### Accès par le domaine local avec `curl http://porjet-final.test:8081`
+
+![Réponse du site sur le domaine local](docs/captures/curl.png)
