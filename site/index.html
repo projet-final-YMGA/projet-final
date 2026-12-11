@@ -1,21 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <title>Projet final</title>
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloc 8081 — Projet Linux</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Bienvenue sur notre site</h1>
-    <p>Notre projet de déploiement avec GitHub, Linux et Docker.</p>
+  <header class="top">
+    <a class="brand" href="#" aria-label="Bloc 8081, accueil">▦ BLOC<span>8081</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#equipe">L’équipe</a>
+      <a href="#stats">Les stats</a>
+      <a href="https://github.com/projet-final-YMGA/projet-final">GitHub ↗</a>
+    </nav>
+  </header>
 
-    <section>
-    <h2>À propos du projet</h2>
-    <p>Nous travaillons en équipe sur GitHub et utilisons Docker pour déployer ce site sur Linux.</p>
-</section>
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <div class="intro">
+        <p class="label">PROJET FINAL LINUX</p>
+        <h1 id="titre">BLOC<br><span>8081</span></h1>
+        <p>Un site déployé sous Linux avec Docker, quatre contributions à explorer et des statistiques tirées des journaux Apache.</p>
+        <a class="button" href="#equipe">Explorer les dossiers ↓</a>
+      </div>
 
+      <div class="world" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="island">
+          <div class="tree tree-one"></div>
+          <div class="tree tree-two"></div>
+          <div class="cabin"><i></i></div>
+          <div class="grass"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <h2>Les dossiers de l’équipe</h2>
+      <div class="team">
+        <details class="card assya">
+          <summary><span class="icon" aria-hidden="true">▦</span><strong>Assya</strong><small>Site et documentation</small></summary>
+          <p>Création du dossier du site, rédaction du README et relecture du script de statistiques.</p>
+          <ul>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/8">PR #8 · Site et squelette du README</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/17">PR #17 · README complet</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/7/files">Revue de la PR #7</a></li>
+          </ul>
+        </details>
+
+        <details class="card mathys">
+          <summary><span class="icon" aria-hidden="true">▤</span><strong>Mathys</strong><small>Docker et GitHub Actions</small></summary>
+          <p>Création de l’image du site et mise en place de la vérification automatique sur les pull requests.</p>
+          <ul>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/6">PR #6 · Dockerfile</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/12">PR #12 · Workflow Docker</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/15">PR #15 · Commentaires du workflow</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/21/files">Revue de la PR #21</a></li>
+          </ul>
+        </details>
+
+        <details class="card maye">
+          <summary><span class="icon" aria-hidden="true">↑</span><strong>Maye</strong><small>Déploiement Linux</small></summary>
+          <p>Automatisation de la mise à jour du site et du contrôle HTTP après le démarrage du conteneur.</p>
+          <ul>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/9">PR #9 · Script de déploiement</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/14">PR #14 · Commande deployer</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/16">PR #16 · Message de déploiement</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/21/files">Revue de la PR #21</a></li>
+          </ul>
+        </details>
+
+        <details class="card zakaria">
+          <summary><span class="icon" aria-hidden="true">▥</span><strong>Zakaria</strong><small>Statistiques Apache</small></summary>
+          <p>Analyse des journaux Apache, vérification du conteneur et résolution du conflit de fusion.</p>
+          <ul>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/7">PR #7 · Script de statistiques</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/21">PR #21 · Vérification et captures</a></li>
+            <li><a href="https://github.com/projet-final-YMGA/projet-final/pull/16/files">Revue de la PR #16</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="stats">
+      <p class="label">JOURNAUX APACHE</p>
+      <h2>Poste de contrôle</h2>
+
+      <dl class="metrics">
+        <div><dt>Requêtes HTTP</dt><dd id="requests">—</dd></div>
+        <div><dt>Erreurs 404</dt><dd id="errors">—</dd></div>
+        <div><dt>IP la plus active</dt><dd id="ip">—</dd></div>
+        <div><dt>Page la plus demandée</dt><dd id="page">—</dd></div>
+      </dl>
+
+      <details class="import">
+        <summary>Importer la sortie de stats.sh</summary>
+        <form id="stats-form">
+          <label for="report">Lance <code>./scripts/stats.sh</code> sur le serveur et colle sa sortie ici.</label>
+          <textarea id="report" rows="5" spellcheck="false" required></textarea>
+          <button class="button" type="submit">Afficher les résultats</button>
+        </form>
+      </details>
+      <p id="status" role="status">En attente d’un relevé.</p>
+    </section>
+  </main>
+
+  <footer>BLOC 8081 <span>Linux · Docker · Bash · GitHub</span></footer>
+
+  <script>
+    const form = document.querySelector('#stats-form');
+    const status = document.querySelector('#status');
+    const formatter = new Intl.NumberFormat('fr-FR');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const report = document.querySelector('#report').value;
+      const requests = report.match(/^Requêtes\s*:\s*(\d+)\s*$/m);
+      const errors = report.match(/^Erreurs 404\s*:\s*(\d+)\s*$/m);
+      const ip = report.match(/^IP la plus active\s*:\s*(\S+)[ \t]*$/m);
+      const page = report.match(/^Page la plus demandée\s*:\s*(\S+)[ \t]*$/m);
+
+      if (!requests || !errors || !ip || !page) {
+        status.textContent = 'Colle les quatre lignes de résultats affichées par stats.sh.';
+        return;
+      }
+
+      const ipv4 = ip[1].match(/^(\d+\.\d+\.\d+)\.\d+$/);
+      document.querySelector('#requests').textContent = formatter.format(Number(requests[1]));
+      document.querySelector('#errors').textContent = formatter.format(Number(errors[1]));
+      document.querySelector('#ip').textContent = ipv4 ? ipv4[1] + '.×' : 'Masquée';
+      document.querySelector('#page').textContent = page[1].split('?')[0];
+      status.textContent = 'Relevé importé à ' + new Date().toLocaleTimeString('fr-FR') + '.';
+      document.querySelector('#report').value = '';
+    });
+  </script>
 </body>
 </html>
+
