@@ -96,14 +96,9 @@
         <div><dt>Page la plus demandée</dt><dd id="page">—</dd></div>
       </dl>
 
-      <details class="import">
-        <summary>Importer la sortie de stats.sh</summary>
-        <form id="stats-form">
-          <label for="report">Lance <code>./scripts/stats.sh</code> sur le serveur et colle sa sortie ici.</label>
-          <textarea id="report" rows="5" spellcheck="false" required></textarea>
-          <button class="button" type="submit">Afficher les résultats</button>
-        </form>
-      </details>
+      
+
+
       <p id="status" role="status">En attente d’un relevé.</p>
     </section>
   </main>
@@ -111,33 +106,38 @@
   <footer>BLOC 8081 <span>Linux · Docker · Bash · GitHub</span></footer>
 
   <script>
-    const form = document.querySelector('#stats-form');
-    const status = document.querySelector('#status');
-    const formatter = new Intl.NumberFormat('fr-FR');
+  const status = document.querySelector('#status');
+  const formatter = new Intl.NumberFormat('fr-FR');
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+  async function chargerStats() {
+    try {
+      const response = await fetch('./stats.txt', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Relevé indisponible');
 
-      const report = document.querySelector('#report').value;
-      const requests = report.match(/^Requêtes\s*:\s*(\d+)\s*$/m);
-      const errors = report.match(/^Erreurs 404\s*:\s*(\d+)\s*$/m);
-      const ip = report.match(/^IP la plus active\s*:\s*(\S+)[ \t]*$/m);
-      const page = report.match(/^Page la plus demandée\s*:\s*(\S+)[ \t]*$/m);
+      const report = await response.text();
+      const requests = report.match(/^Requêtes *: *(\d+) *$/m);
+      const errors = report.match(/^Erreurs 404 *: *(\d+) *$/m);
+      const ip = report.match(/^IP la plus active *: *(.+)$/m);
+      const page = report.match(/^Page la plus demandée *: *(.+)$/m);
 
       if (!requests || !errors || !ip || !page) {
-        status.textContent = 'Colle les quatre lignes de résultats affichées par stats.sh.';
-        return;
+        throw new Error('Relevé incomplet');
       }
 
-      const ipv4 = ip[1].match(/^(\d+\.\d+\.\d+)\.\d+$/);
       document.querySelector('#requests').textContent = formatter.format(Number(requests[1]));
       document.querySelector('#errors').textContent = formatter.format(Number(errors[1]));
-      document.querySelector('#ip').textContent = ipv4 ? ipv4[1] + '.×' : 'Masquée';
-      document.querySelector('#page').textContent = page[1].split('?')[0];
-      status.textContent = 'Relevé importé à ' + new Date().toLocaleTimeString('fr-FR') + '.';
-      document.querySelector('#report').value = '';
-    });
-  </script>
+      document.querySelector('#ip').textContent = ip[1].trim();
+      document.querySelector('#page').textContent = page[1].trim();
+      status.textContent = 'Statistiques mises à jour automatiquement.';
+    } catch {
+      status.textContent = 'En attente du prochain relevé du serveur.';
+    }
+  }
+
+  chargerStats();
+  setInterval(chargerStats, 60000);
+</script>
+
 </body>
 </html>
 
