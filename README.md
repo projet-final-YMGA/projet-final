@@ -38,6 +38,12 @@ Les deux scripts doivent être exécutables (`-rwxr-xr-x`). Si l’entrée du do
 echo "127.0.0.1 projet-final.test" | sudo tee -a /etc/hosts
 ```
 
+Si une ancienne ligne `porjet-final.test` existe déjà dans `/etc/hosts`, corrige-la :
+
+```bash
+sudo sed -i 's/porjet-final\.test/projet-final.test/' /etc/hosts
+```
+
 Lance le premier déploiement, puis vérifie que le site répond :
 
 ```bash
