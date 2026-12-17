@@ -97,6 +97,6 @@ Le conflit a été résolu dans la PR #21 : les PR #16 et #21 modifiaient la mê
 
 ![Statistiques du site](docs/captures/stats.png)
 
-### Accès par le domaine local avec `curl http://porjet-final.test:8081`
+### Accès par le domaine local avec `curl http://projet-final.test:8081`
 
 ![Réponse du site sur le domaine local](docs/captures/curl.png)
