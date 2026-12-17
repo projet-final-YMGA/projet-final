@@ -115,10 +115,10 @@
       if (!response.ok) throw new Error('Relevé indisponible');
 
       const report = await response.text();
-      const requests = report.match(/^Requêtes *: *(\d+) *$/m);
+      const requests = report.match(/^Requ[eê]tes *: *(\d+) *$/m);
       const errors = report.match(/^Erreurs 404 *: *(\d+) *$/m);
       const ip = report.match(/^IP la plus active *: *(.+)$/m);
-      const page = report.match(/^Page la plus demandée *: *(.+)$/m);
+      const page = report.match(/^Page la plus demand[eé]e *: *(.+)$/m);
 
       if (!requests || !errors || !ip || !page) {
         throw new Error('Relevé incomplet');
