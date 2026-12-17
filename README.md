@@ -35,14 +35,14 @@ ls -l scripts/
 Les deux scripts doivent être exécutables (`-rwxr-xr-x`). Si l’entrée du domaine local manque dans `/etc/hosts`, ajoute-la une seule fois :
 
 ```bash
-echo "127.0.0.1 porjet-final.test" | sudo tee -a /etc/hosts
+echo "127.0.0.1 projet-final.test" | sudo tee -a /etc/hosts
 ```
 
 Lance le premier déploiement, puis vérifie que le site répond :
 
 ```bash
 ./scripts/deploy.sh
-curl -fsS http://porjet-final.test:8081
+curl -fsS http://projet-final.test:8081
 ```
 
 ## Commande `deployer` (bonus)
