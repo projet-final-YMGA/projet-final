@@ -35,14 +35,20 @@ ls -l scripts/
 Les deux scripts doivent être exécutables (`-rwxr-xr-x`). Si l’entrée du domaine local manque dans `/etc/hosts`, ajoute-la une seule fois :
 
 ```bash
-echo "127.0.0.1 porjet-final.test" | sudo tee -a /etc/hosts
+echo "127.0.0.1 projet-final.test" | sudo tee -a /etc/hosts
+```
+
+Si une ancienne ligne `porjet-final.test` existe déjà dans `/etc/hosts`, corrige-la :
+
+```bash
+sudo sed -i 's/porjet-final\.test/projet-final.test/' /etc/hosts
 ```
 
 Lance le premier déploiement, puis vérifie que le site répond :
 
 ```bash
 ./scripts/deploy.sh
-curl -fsS http://porjet-final.test:8081
+curl -fsS http://projet-final.test:8081
 ```
 
 ## Commande `deployer` (bonus)
@@ -97,6 +103,6 @@ Le conflit a été résolu dans la PR #21 : les PR #16 et #21 modifiaient la mê
 
 ![Statistiques du site](docs/captures/stats.png)
 
-### Accès par le domaine local avec `curl http://porjet-final.test:8081`
+### Accès par le domaine local avec `curl http://projet-final.test:8081`
 
 ![Réponse du site sur le domaine local](docs/captures/curl.png)
